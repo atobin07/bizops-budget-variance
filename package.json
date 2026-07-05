@@ -1,0 +1,10 @@
+{
+  "name": "bizops-budget-variance",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BizOps AI Budget Variance Analyst — turns budget vs actuals by category into a plain-English variance analysis: per-line variance, totals, risks, and recommendations, powered by Claude.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.110.0",
+    "@vercel/node": "^5.8.0"
+  }
+}

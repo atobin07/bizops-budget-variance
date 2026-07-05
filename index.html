@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BizOps AI · Budget Variance Analyst</title>
+  <meta name="description" content="Paste budget vs actuals by category; get each line's variance explained in plain English, with totals, risks, and recommendations — powered by Claude." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a78d6'/%3E%3Ctext x='16' y='23' font-size='18' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3E%CE%94%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">Δ</span> BizOps AI <span class="sub">Budget Variance Analyst</span></div>
+    <div class="spacer"></div>
+    <span class="badge"><span class="dot"></span> Powered by Claude</span>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <h1>Budget Variance Analyst</h1>
+      <p>Paste your budget vs actuals by category. Get each line's variance computed and explained in plain English an exec can act on — plus portfolio totals, the top risks, and concrete recommendations.</p>
+    </div>
+
+    <section class="card input-card">
+      <div class="notes-head">
+        <label for="lines">Budget vs actuals — one category per line</label>
+        <button class="link-btn" id="loadExample" type="button">Load example</button>
+      </div>
+      <p class="fmt-help">Format each line as <code>Category | Budget | Actual</code> — e.g. <code>Marketing | 50000 | 68000</code>.</p>
+      <textarea id="lines" placeholder="Marketing | 50000 | 68000
+Engineering | 180000 | 172000
+Sales | 90000 | 104000
+..."></textarea>
+
+      <div class="actions">
+        <button class="btn" id="analyze" type="button">Analyze variance</button>
+        <button class="btn ghost" id="sample" type="button">See sample</button>
+        <span class="hint">Claude computes each line's variance and explains it — or hit <em>See sample</em> for an instant example.</span>
+      </div>
+
+      <div id="error" class="banner error" style="display:none"><span class="i">!</span><span id="errorText"></span></div>
+    </section>
+
+    <section id="results"></section>
+
+    <p class="foot-note">BizOps AI · Budget Variance Analyst — AI-generated analysis. Verify figures before acting.</p>
+  </main>
+
+  <script src="assets/budget.js"></script>
+</body>
+</html>
